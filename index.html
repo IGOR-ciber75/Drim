@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>SendClean — без регистрации</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #0f172a;
+  color: #fff;
+  padding: 30px;
+}
+button {
+  font-size: 18px;
+  padding: 12px 20px;
+}
+.box {
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Загрузка файлов — без авторизации</h1>
+
+<button onclick="uploadClick()">Загрузить файл</button>
+
+<div class="box">
+  👁 Визиты: <span id="views">—</span><br>
+  ⬇️ Нажатия: <span id="clicks">—</span>
+</div>
+
+<script>
+const NAMESPACE = "sendclean-test";
+const KEY_VIEWS = "views";
+const KEY_CLICKS = "clicks";
+
+function hit(key, el) {
+  fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${key}`)
+    .then(r => r.json())
+    .then(d => document.getElementById(el).textContent = d.value);
+}
+
+function uploadClick() {
+  hit(KEY_CLICKS, "clicks");
+  alert("Заглушка загрузки");
+}
+
+// считаем визит при загрузке страницы
+hit(KEY_VIEWS, "views");
+</script>
+
+</body>
+</html>
